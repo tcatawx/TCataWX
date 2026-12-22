@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX — Forecast Models</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../js/models.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html">
+                TCata<span class="bold">WX</span>
+            </a>
+            <img src="../Images/Screenshot 2026-12-08 07.11.36 (1).png" alt="TCataWX underline" />
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="#">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com/tropics.html">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1><span class="slant">FORECAST MODELS</span></h1>
+        <div class="container" id="maps">
+            <div class="two-panel">
+                <div class="model-selection">
+                    <button popovertarget="global" data-cat-btn="global">Global Deterministic</button>
+                    <div class="catgry" id="global" popover>
+                        <button data-model="ecmwf_ifs">ECMWF IFS</button>
+                        <button data-model="ncep_gfs">NCEP GFS</button>
+                        <button data-model="ecmwf_aifs">ECMWF AIFS</button>
+                        <button data-model="ncep_aigfs">NCEP AIGFS</button>
+                    </div>
+
+                    <button popovertarget="ensemble" data-cat-btn="ensemble">Global Ensemble</button>
+                    <div class="catgry" id="ensemble" popover>
+                        <button data-model="ecmwf_ens">ECMWF ENS</button>
+                        <button data-model="ncep_gefs">NCEP GEFS</button>
+                        <button data-model="ecmwf_aifs_ens">ECMWF AIFS-ENS</button>
+                        <button data-model="ncep_aigefs">NCEP AIGEFS</button>
+                        <button data-model="weathernext3">WeatherNext 3</button>
+                    </div>
+
+                    <button popovertarget="hurricane" data-cat-btn="hurricane">Hurricane</button>
+                    <div class="catgry" id="hurricane" popover>
+                        <button data-model="hafs_a">HAFS-A</button>
+                        <button data-model="hafs_b">HAFS-B</button>
+                        <button data-model="wnext3_tc">WNext 3 TCs</button>
+                    </div>
+
+                    <button popovertarget="mesoscale" data-cat-btn="mesoscale">Mesoscale</button>
+                    <div class="catgry" id="mesoscale" popover>
+                        <button data-model="hrrr">HRRR</button>
+                        <button data-model="metnet_global">MetNet Global</button>
+                        <button data-model="wrf">WRF</button>
+                        <button data-model="arome">AROME</button>
+                    </div>
+
+                    <button popovertarget="subseasonal" data-cat-btn="subseasonal">Subseasonal</button>
+                    <div class="catgry" id="subseasonal" popover>
+                        <button data-model="ecmwf_ens_46d">ECMWF ENS 46d</button>
+                        <button data-model="ncep_gefs_35d">NCEP GEFS 35d</button>
+                        <button data-model="ncep_cfs_weekly">NCEP CFS weekly</button>
+                        <button data-model="bom_access_s2">BOM ACCESS-S2</button>
+                    </div>
+
+                    <button popovertarget="seasonal" data-cat-btn="seasonal">Seasonal</button>
+                    <div class="catgry" id="seasonal" popover>
+                        <button data-model="c3s">C3S</button>
+                        <button data-model="ecmwf_seas5">ECMWF SEAS5</button>
+                        <button data-model="nmme">NMME</button>
+                        <button data-model="ncep_cfs">NCEP CFS</button>
+                        <button data-model="eccc_cansips">ECCC CanSIPS</button>
+                    </div>
+                </div>
+
+                <div class="container models-right-col">
+                    <div class="fields">
+                        <button popovertarget="temp" data-field-cat="temp">Temperatures</button>
+                        <div class="catgry" id="temp" popover></div>
+
+                        <button popovertarget="windvor" data-field-cat="windvor">Winds/Vorticity</button>
+                        <div class="catgry" id="windvor" popover></div>
+
+                        <button popovertarget="mslp" data-field-cat="mslp">MSLP/Height</button>
+                        <div class="catgry" id="mslp" popover></div>
+
+                        <button popovertarget="precip" data-field-cat="precip">Precipitation</button>
+                        <div class="catgry" id="precip" popover></div>
+
+                        <button popovertarget="hovmoller" data-field-cat="hovmoller">Hovmollers</button>
+                        <div class="catgry" id="hovmoller" popover></div>
+
+                        <button popovertarget="mjo" data-field-cat="mjo">MJO</button>
+                        <div class="catgry" id="mjo" popover></div>
+                    </div>
+
+                    <div class="output">
+                        <div class="model-toolbar">
+                            <div class="model-active-badge">
+                                <span id="active-model-label">ECMWF IFS</span>
+                                <span class="toolbar-sep">•</span>
+                                <span id="active-field-label">Select a field</span>
+                                <span id="live-run-pill" class="live-pill hidden">NEW RUN AVAILABLE</span>
+                            </div>
+
+                            <div class="model-controls-row">
+                                <label class="ctrl-group">
+                                    <span>Run / Analysis</span>
+                                    <select id="run-select" class="storm-select"></select>
+                                </label>
+
+                                <label class="ctrl-group" id="region-wrap">
+                                    <span>Region</span>
+                                    <select id="region-select" class="storm-select"></select>
+                                </label>
+
+                                <label class="ctrl-group hidden" id="storm-wrap">
+                                    <span>Active Storm</span>
+                                    <select id="storm-select" class="storm-select"></select>
+                                </label>
+
+                                <div class="ctrl-group lead-controls" id="lead-wrap">
+                                    <span>Lead / Valid</span>
+                                    <div class="lead-buttons">
+                                        <button type="button" id="lead-prev" class="wx-btn">◀</button>
+                                        <select id="lead-select" class="storm-select"></select>
+                                        <button type="button" id="lead-next" class="wx-btn">▶</button>
+                                        <button type="button" id="lead-play" class="wx-btn">Play</button>
+                                    </div>
+                                </div>
+
+                                <button type="button" id="refresh-runs-btn" class="wx-btn">Check Live Runs</button>
+                            </div>
+                        </div>
+
+                        <div id="plot-status" class="indices-status hidden"></div>
+
+                        <div class="plot-stage" id="plot-stage">
+                            <img id="model-plot-img" class="hidden" alt="Forecast model plot" />
+                            <div id="plot-placeholder" class="plot-placeholder">
+                                select model
+                            </div>
+                        </div>
+
+                        <div class="plot-footer-meta" id="plot-meta"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

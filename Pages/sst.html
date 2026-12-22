@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX - SST Analysis</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script>
+        window.SST_API_BASE = "https://fragrant-snipping-unscented.ngrok-free.dev";
+    </script>
+    <script src="../js/sst.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html">
+                TCata<span class="bold">WX</span>
+            </a>
+            <img src="../Images/Screenshot 2026-12-08 07.11.36 (1).png" alt="TCataWX underline" />
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="#">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com/tropics.html">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1><span class="slant">SST ANALYSIS</span></h1>
+        <div id="oisst-status-bar" class="sst-status-bar">Connecting to NOAA OISST v2.1 backend...</div>
+
+        <div class="sst-page">
+            <!-- BOX 1: STATIC OISST MAP (Cartopy PNG) -->
+            <div class="container" id="sst-map-container">
+                <div class="box-header">1. Static OISST Map</div>
+                <div class="options">
+                    <!-- Inside Box 1 .options (prepend source selector & append GIF button) -->
+                    <select id="map-source" title="Dataset source">
+                        <option value="oisst" selected>OISST</option>
+                        <option value="crw">CRW</option>
+                        <option value="sohcs">NOAA SOHCS TCHP</option>
+                        <option value="armor3d">ARMOR3D / GODAS</option>
+                        <select>
+                            <select class="type" id="map-type">
+                                <option>Anomaly</option>
+                                <option>SST</option>
+                                <option>Detrended Anomaly</option>
+                                <option>Change</option>
+                                <option>Anomaly + Records</option>
+                            </select>
+                            <select class="region" id="map-region">
+                                <option>Global</option>
+                                <option>ENSO regions</option>
+                                <option>North Atlantic</option>
+                                <option>West Atlantic</option>
+                                <option>Tropical Atlantic</option>
+                                <option>East Pacific</option>
+                                <option>Central Pacific</option>
+                                <option>West Pacific</option>
+                                <option>Western WPAC</option>
+                                <option>Eastern WPAC</option>
+                                <option>Tropical WPAC</option>
+                                <option>Equatorial Atlantic</option>
+                                <option>South Atlantic</option>
+                                <option>Indian Ocean</option>
+                                <option>Australian Region</option>
+                                <option>Southwest Pacific</option>
+                                <option>Southcentral Pacific</option>
+                                <option>Southeast Pacific</option>
+                                <option>Mediterranean Sea</option>
+                            </select>
+                            <select id="map-clim" title="Climatology baseline">
+                                <option value="1991-2020" selected>Clim: 1991–2020</option>
+                                <option value="1996-2025">Clim: 1996–2025</option>
+                            </select>
+                            <select id="map-boxes" title="Region bounding boxes">
+                                <option value="auto" selected>Boxes: Auto</option>
+                                <option value="enso">Boxes: ENSO</option>
+                                <option value="mdr">Boxes: MDRs</option>
+                                <option value="all">Boxes: All</option>
+                                <option value="off">Boxes: Off</option>
+                            </select>
+                            <select id="map-change-days" style="display:none;" title="Change window">
+                                <option value="7" selected>7-Day Change</option>
+                                <option value="15">15-Day Change</option>
+                                <option value="30">30-Day Change</option>
+                            </select>
+                            <label class="chk-label">
+                                <input type="checkbox" id="map-rm15" /> 15D Mean
+                            </label>
+                            <label class="chk-label"><input type="checkbox" id="map-contours" checked />
+                                Contours</label>
+                </div>
+                <div class="plot-slot" id="map-plot">Loading static map...</div>
+            </div>
+
+            <!-- BOX 2: REGIONAL GRAPHS (Static PNG Default + Interactive Plotly Toggle) -->
+            <div class="container" id="sst-graph-container">
+                <div class="box-header">2. Regional SST Graphs (Static &amp; Interactive)</div>
+                <div class="options">
+                    <select class="type" id="graph-type">
+                        <option>Anomaly</option>
+                        <option>SST</option>
+                    </select>
+                    <select class="region" id="graph-region">
+                        <option>Nino 3.4</option>
+                        <option>Nino 1+2</option>
+                        <option>Nino 3</option>
+                        <option>Nino 4</option>
+                        <option>Relative Nino</option>
+                        <option>Global Tropics</option>
+                        <option>North Atlantic</option>
+                        <option>Atlantic MDR</option>
+                        <option>Caribbean Sea</option>
+                        <option>East Atlantic</option>
+                        <option>East Pacific MDR</option>
+                        <option>Central Pacific MDR</option>
+                        <option>West Pacific MDR</option>
+                        <option>Indian Ocean</option>
+                        <option>South Pacific MDR</option>
+                        <option>Coral Sea</option>
+                        <option>East SPAC</option>
+                        <option>Atlantic Subtropics</option>
+                        <option>Pacific Subtropics</option>
+                        <option>South Pacific Subtropics</option>
+                        <option>Far North Atlantic</option>
+                        <option>Far North Pacific</option>
+                        <option>Far South Pacific</option>
+                        <option>Global (60N-60S)</option>
+                    </select>
+                    <label for="graph-range">Length</label>
+                    <select id="graph-range">
+                        <option value="90d" selected>Past 90 Days</option>
+                        <option value="yearly">Yearly (1982–2026 DOY)</option>
+                        <option value="365d">Past 365 Days</option>
+                        <option value="1982-2025">1982–2025 (Full Record)</option>
+                    </select>
+                    <select id="graph-clim">
+                        <option value="both" selected>1991–2020 + 1996–2025</option>
+                        <option value="1991-2020">1991–2020 Only</option>
+                        <option value="1996-2025">1996–2025 Only</option>
+                    </select>
+                    <select id="graph-mode">
+                        <option value="static" selected>Static Plot (PNG)</option>
+                        <option value="interactive">Interactive (Plotly)</option>
+                    </select>
+                    <label class="chk-label">
+                        <input type="checkbox" id="graph-rm15" /> 15D Mean
+                    </label>
+                </div>
+                <div class="plot-slot" id="graph-plot">Loading regional graph...</div>
+            </div>
+
+            <!-- BOX 3: HOVMÖLLER & ENSO LONGITUDE INDEX (Interactive Plotly) -->
+            <div class="container" id="sst-hovmoller-container">
+                <div class="box-header">3. Equatorial Hovmöller &amp; ELI</div>
+                <div class="options">
+                    <select class="option" id="hovmoller-type">
+                        <option>Anomaly SST</option>
+                        <option>Mean SST</option>
+                        <option>Detrended SST</option>
+                        <option>ENSO Longtitude Index</option>
+                        <option>ELI vs Traditional Nino3.4</option>
+                        <option>ELI vs Relative Nino3.4</option>
+                    </select>
+                    <select class="type" id="hovmoller-band">
+                        <option value="5N-5S" selected>5N-5S (Eq. Pac)</option>
+                        <option value="2N-2S">2N-2S (Eq. Pac)</option>
+                        <option value="0-10S">0-10S (DMI 40E–120E)</option>
+                        <option value="5N-15N">5N-15N (NHEM Tropics)</option>
+                        <option value="5S-15S">5S-15S (SHEM tropics)</option>
+                    </select>
+                    <select id="hovmoller-clim">
+                        <option value="1991-2020" selected>Clim: 1991–2020</option>
+                        <option value="1996-2025">Clim: 1996–2025</option>
+                    </select>
+                    <select id="hovmoller-days">
+                        <option value="90">Past 90 Days</option>
+                        <option value="180" selected>Past 180 Days</option>
+                        <option value="365">Past 1 Year</option>
+                    </select>
+                    <label class="chk-label">
+                        <input type="checkbox" id="hovmoller-rm15" checked /> 15D Mean
+                    </label>
+                </div>
+                <div class="plot-slot" id="sub-plot">Loading Hovmöller...</div>
+            </div>
+
+            <!-- BOX 4: INTERACTIVE OISST MAP (Plotly with Hover & Boxes) -->
+            <div class="container" id="sst-interactive-map-container">
+                <div class="box-header">4. Interactive OISST Map (Hover for SST, 1991–2020 &amp; 1996–2025 Anoms)</div>
+                <div class="options">
+                    <select class="type" id="imap-type">
+                        <option>Anomaly</option>
+                        <option>SST</option>
+                        <option>Detrended Anomaly</option>
+                        <option>Change</option>
+                        <option>Anomaly + Records</option>
+                    </select>
+                    <select class="region" id="imap-region">
+                        <option>Global</option>
+                        <option>ENSO regions</option>
+                        <option>North Atlantic</option>
+                        <option>West Atlantic</option>
+                        <option>Tropical Atlantic</option>
+                        <option>East Pacific</option>
+                        <option>Central Pacific</option>
+                        <option>West Pacific</option>
+                        <option>Western WPAC</option>
+                        <option>Eastern WPAC</option>
+                        <option>Tropical WPAC</option>
+                        <option>Equatorial Atlantic</option>
+                        <option>South Atlantic</option>
+                        <option>Indian Ocean</option>
+                        <option>Australian Region</option>
+                        <option>Southwest Pacific</option>
+                        <option>Southcentral Pacific</option>
+                        <option>Southeast Pacific</option>
+                        <option>Mediterranean Sea</option>
+                    </select>
+                    <select id="imap-clim">
+                        <option value="1991-2020" selected>Clim: 1991–2020</option>
+                        <option value="1996-2025">Clim: 1996–2025</option>
+                    </select>
+                    <select id="imap-boxes">
+                        <option value="auto" selected>Boxes: Auto</option>
+                        <option value="enso">Boxes: ENSO</option>
+                        <option value="mdr">Boxes: MDRs</option>
+                        <option value="all">Boxes: All</option>
+                        <option value="off">Boxes: Off</option>
+                    </select>
+                    <select id="imap-change-days" style="display:none;">
+                        <option value="7" selected>7-Day Change</option>
+                        <option value="15">15-Day Change</option>
+                        <option value="30">30-Day Change</option>
+                    </select>
+                    <label class="chk-label">
+                        <input type="checkbox" id="imap-rm15" /> 15D Mean
+                    </label>
+                </div>
+                <div class="plot-slot" id="imap-plot">Loading interactive map...</div>
+            </div>
+            <!-- BOX 5: SUBSURFACE ANOMALY CROSS-SECTION (ARMOR3D/GODAS) + SOHCS TCHP -->
+            <div class="container" id="sst-subsurface-container">
+                <div class="box-header">5. Subsurface Anomalies (0–300m) &amp; Ocean Heat (TCHP / HC300)</div>
+                <div class="options">
+                    <!-- Add these extra options to #map-type for ARMOR3D subsurface maps: -->
+                    <!-- TCHP | HC300 | T300 Anomaly | 26.5C Depth Anomaly | 20C Depth Anomaly -->
+                    <select id="gif-days" title="GIF duration (max 365 days)">
+                        <option value="15">GIF: 15D</option>
+                        <option value="30" selected>GIF: 30D</option>
+                        <option value="90">GIF: 90D</option>
+                        <option value="180">GIF: 180D</option>
+                        <option value="365">GIF: 365D</option>
+                    </select>
+                    <button type="button" id="map-gif-btn" class="wx-btn">ANIMATE GIF</button>
+                    <select id="sub-view">
+                        <option value="section" selected>Depth Cross-Section (0–300m)</option>
+                        <option value="sohcs_tchp">NOAA SOHCS TCHP Map</option>
+                        <option value="a3d_tchp">ARMOR3D TCHP Map</option>
+                        <option value="a3d_hc300">ARMOR3D HC300 Map</option>
+                        <option value="a3d_t300">Upper 300m Temp Anomaly</option>
+                        <option value="a3d_d265">26.5°C Isotherm Depth Anom</option>
+                        <option value="a3d_d20">20°C Isotherm Depth Anom</option>
+                    </select>
+                    <select id="sub-band">
+                        <option value="5N-5S" selected>5N-5S (Eq. Pac)</option>
+                        <option value="2N-2S">2N-2S (Eq. Pac)</option>
+                        <option value="0-10S">0-10S (DMI 40E–120E)</option>
+                    </select>
+                    <select id="sub-region" style="display:none;">
+                        <option>Global</option>
+                        <option>ENSO regions</option>
+                        <option>North Atlantic</option>
+                        <option>Tropical Atlantic</option>
+                        <option>East Pacific</option>
+                        <option>West Pacific</option>
+                        <option>Indian Ocean</option>
+                        <option>Southwest Pacific</option>
+                    </select>
+                </div>
+                <div class="plot-slot" id="subsurface-plot">Loading subsurface analysis...</div>
+            </div>
+
+            <!-- BOX 6: ERSSTv5 (1854–NOW) / ERSSTv6 (1850–NOW) + ANIMATION SLIDER -->
+            <div class="container" id="sst-ersst-container" style="grid-column: 1 / -1;">
+                <div class="box-header">6. Historical ERSSTv5 (1854–Now) &amp; ERSSTv6 (1850–Now) — Smoothed 30-Yr
+                    Rolling Baseline</div>
+                <div class="options">
+                    <select id="ersst-ver">
+                        <option value="v6" selected>ERSSTv6 (1850–Now)</option>
+                        <option value="v5">ERSSTv5 (1854–Now)</option>
+                    </select>
+                    <select id="ersst-mode">
+                        <option value="Anomaly" selected>Anomaly (30-Yr Rolling)</option>
+                        <option value="Mean">Mean / Actual SST</option>
+                        <option value="Detrended Anomaly">Detrended Anomaly</option>
+                    </select>
+                    <select id="ersst-region">
+                        <option>Global</option>
+                        <option>ENSO regions</option>
+                        <option>North Atlantic</option>
+                        <option>Tropical Atlantic</option>
+                        <option>East Pacific</option>
+                        <option>West Pacific</option>
+                        <option>Indian Ocean</option>
+                        <option>Southwest Pacific</option>
+                    </select>
+                    <select id="ersst-graph-region">
+                        <option>Nino 3.4</option>
+                        <option>Relative Nino</option>
+                        <option>Global (60N-60S)</option>
+                        <option>Global Tropics</option>
+                        <option>Atlantic MDR</option>
+                        <option>South Pacific MDR</option>
+                        <option>East SPAC</option>
+                        <option>Indian Ocean</option>
+                    </select>
+                    <label class="chk-label"><input type="checkbox" id="ersst-contours" checked /> Contours</label>
+                    <button type="button" id="ersst-play-btn" class="wx-btn">PLAY</button>
+                    <input type="range" id="ersst-slider" min="0" max="100" value="100"
+                        style="flex:1; min-width:180px;" />
+                    <span id="ersst-date-label" class="bold">Latest</span>
+                </div>
+                <div class="ersst-split">
+                    <div class="plot-slot" id="ersst-map-plot">Loading ERSST map...</div>
+                    <div class="plot-slot" id="ersst-graph-plot">Loading ERSST 1850–Now graph...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

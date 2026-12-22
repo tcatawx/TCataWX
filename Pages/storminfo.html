@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX - Current Storms</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../js/storminfo.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html">
+                TCata<span class="bold">WX</span>
+            </a>
+            <img src="../Images/Screenshot 2026-12-08 07.11.36 (1).png" alt="TCataWX underline" />
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="#">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1><span class="slant">CURRENT STORM INFORMATION</span></h1>
+        <div class="storminfo-page">
+            <div id="storm-selector-wrap"></div>
+            <div id="storm-detail">
+                <div class="storminfo-card">Loading active storm data...</div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

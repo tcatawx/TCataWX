@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX — Climate Indices</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="../js/indices.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html">
+                TCata<span class="bold">WX</span>
+            </a>
+            <img src="../Images/Screenshot 2026-12-08 07.11.36 (1).png" alt="TCataWX underline" />
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="#">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com/tropics.html">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="indices-main">
+        <section class="indices-shell">
+            <header class="indices-header">
+                <div class="indices-topbar">
+                    <div class="selector-group">
+                        <label for="select-index">Climate Index:</label>
+                        <select id="select-index" class="storm-select">
+                            <option value="" selected disabled>Select index...</option>
+                            <option value="rel_nino34">Relative Nino3.4 (RONI)</option>
+                            <option value="rel_nino12">Relative Nino1+2</option>
+                            <option value="rel_nino3">Relative Nino3</option>
+                            <option value="rel_nino4">Relative Nino4</option>
+                            <option value="iod">IOD / DMI</option>
+                            <option value="soi">Troup SOI</option>
+                            <option value="mei">MEI.v2</option>
+                            <option value="pdo">PDO (Detrended OISST)</option>
+                            <option value="amo">AMO (Detrended OISST)</option>
+                            <option value="aao">AAO / SAM</option>
+                        </select>
+                    </div>
+                    <div class="indices-meta" id="indices-meta">
+                        <span id="meta-updated">Waiting for index selection</span>
+                        <span>|</span>
+                        <span id="meta-source">NOAA OISST v2.1 / CPC / LongPaddock / NMME / SEAS5</span>
+                    </div>
+                </div>
+
+                <h1 class="display indices-title" id="index-title">Climate Indices</h1>
+                <p class="indices-subtitle" id="index-subtitle">
+                    Select a climate index above to load live OISST v2.1, CPC, and LongPaddock analyses alongside
+                    seasonal model plumes.
+                </p>
+
+                <div id="indices-status" class="indices-status hidden"></div>
+            </header>
+
+            <div id="indices-dashboard" class="indices-dashboard hidden">
+                <!-- 3-Card Gauge Row -->
+                <div class="multicard">
+                    <article class="gauge-card" id="card-0"></article>
+                    <article class="gauge-card" id="card-1"></article>
+                    <article class="gauge-card" id="card-2"></article>
+                </div>
+
+                <!-- Observed Controls Row -->
+                <div class="chart-controls-bar">
+                    <div class="range-pills" id="range-pills"></div>
+                    <span class="controls-divider"></span>
+                    <div class="series-toggles" id="series-toggles"></div>
+                    <span class="date-span-label" id="date-span-label"></span>
+                </div>
+
+                <!-- Observed History Chart -->
+                <section class="wx-panel">
+                    <div class="wx-panel-bar">
+                        <h2 id="history-chart-title">OBSERVED HISTORY</h2>
+                        <span id="history-chart-caption"></span>
+                    </div>
+                    <div class="wx-panel-body">
+                        <div class="chart-canvas-wrap">
+                            <canvas id="index-history-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seasonal Model Plumes (Past Monthly Analyses + 4 Models) -->
+                <section class="wx-panel">
+                    <div class="wx-panel-bar">
+                        <h2 id="forecast-chart-title">SEASONAL FORECAST PLUMES — MONTHLY MEAN ANOMALIES</h2>
+                        <span id="forecast-chart-caption">Past Analyses + CFSv2 (24 Runs) • ECMWF SEAS5 • NMME •
+                            CanSIPS</span>
+                    </div>
+                    <div class="wx-panel-body">
+                        <div class="forecast-controls-row">
+                            <div class="forecast-toggles" id="forecast-toggles"></div>
+                            <button type="button" id="toggle-plumes-btn" class="wx-btn active">Show Member
+                                Plumes</button>
+                        </div>
+
+                        <div class="cfs-legend-strip" id="cfs-legend-strip">
+                            <span class="cfs-leg-item"><i class="leg-line" style="background:#111827;"></i>Past Monthly
+                                Analysis</span>
+                            <span class="cfs-leg-item"><i class="leg-line" style="background:#d97706;"></i>CFSv2
+                                Earliest 8 Runs</span>
+                            <span class="cfs-leg-item"><i class="leg-line" style="background:#fb923c;"></i>CFSv2 Middle
+                                8 Runs</span>
+                            <span class="cfs-leg-item"><i class="leg-line" style="background:#dc2626;"></i>CFSv2 Latest
+                                8 Runs</span>
+                            <span class="cfs-leg-item"><i class="leg-line"
+                                    style="background:#7f1d1d; height:4px;"></i>CFSv2 24-Run Mean</span>
+                        </div>
+
+                        <div class="chart-canvas-wrap forecast-canvas-wrap">
+                            <canvas id="index-forecast-chart"></canvas>
+                        </div>
+
+                        <div class="forecast-table-wrap">
+                            <table class="forecast-table" id="forecast-table">
+                                <thead></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <p class="forecast-note" id="forecast-note"></p>
+                    </div>
+                </section>
+
+                <!-- Plume Probability Bar Chart -->
+                <section class="wx-panel">
+                    <div class="wx-panel-bar">
+                        <h2 id="prob-chart-title">ENSEMBLE PHASE PROBABILITIES</h2>
+                        <span id="prob-chart-caption">Derived from active model forecast plumes</span>
+                    </div>
+                    <div class="wx-panel-body">
+                        <div class="chart-canvas-wrap prob-canvas-wrap">
+                            <canvas id="index-prob-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
