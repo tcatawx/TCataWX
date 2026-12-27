@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX — Accumulated Cyclone Energy (ACE)</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/ace.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script>
+        window.SST_API_BASE = "https://data.tcatawx.com/";
+    </script>
+    <script src="../js/ace.js" defer></script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html" class="slant">TCata<span class="bold">WX</span></a>
+            <div class="slant-2 small">TC ADVANCED TRACKING</div>
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="sat.html">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                    <li><a href="ace.html">ACE</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="f13-banner">
+            <div class="f13-banner-tag">ACE MONITOR</div>
+            <div class="f13-banner-bar"><span id="ace-status">Loading IBTrACS v04r01 (1950–Now)...</span></div>
+        </div>
+
+        <div class="ace-wrap">
+            <div class="ace-bar">
+                <select id="ace-basin" title="Basin">
+                    <option value="NATL" selected>NATL — North Atlantic</option>
+                    <option value="EPAC">EPAC — East Pacific</option>
+                    <option value="CPAC">CPAC — Central Pacific</option>
+                    <option value="EPAC_CPAC">EPAC + CPAC Combined</option>
+                    <option value="WPAC">WPAC — West Pacific</option>
+                    <option value="CPAC_WPAC">CPAC + WPAC Combined</option>
+                    <option value="NPAC">EP + CP + WPAC Combined</option>
+                    <option value="NIO">NIO — North Indian Ocean</option>
+                    <option value="NHEM">Entire Northern Hemisphere</option>
+                    <option value="SWIO">SWIO — Southwest Indian</option>
+                    <option value="AUS">AUS — Australian Region</option>
+                    <option value="SIO_EXT">SIO Extended (20°–135°E)</option>
+                    <option value="SPAC">SPAC — South Pacific</option>
+                    <option value="SPAC_EXT">SPAC Extended (135°E–120°W)</option>
+                </select>
+
+                <select id="ace-dataset" title="Dataset">
+                    <option value="ibtracs" selected>IBTrACS v04r01 (Default)</option>
+                    <option value="consensus">Unofficial Consensus (Drive)</option>
+                </select>
+
+                <select id="ace-year" title="Season Year"></select>
+
+                <select id="ace-mode" title="Plot Mode">
+                    <option value="static" selected>Static Matplotlib (Default)</option>
+                    <option value="plotly">Interactive Plotly</option>
+                </select>
+
+                <button type="button" class="wx-btn" id="ace-clear-hl">Clear Highlight</button>
+                <button type="button" class="wx-btn" id="ace-export">Export Storm CSV</button>
+            </div>
+
+            <div class="ace-kpis" id="ace-kpis"></div>
+
+            <!-- Left: Big Cumulative ACE Plot | Right: Clickable Season Rankings -->
+            <div class="ace-grid">
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">CUMULATIVE</span>
+                        <span class="f13-head-title">SEASON ACE • PERCENTILES &amp; BOM TIERS</span>
+                    </div>
+                    <div class="ace-plot-box" id="ace-cum-slot">
+                        <div class="plot-loading">Loading cumulative ACE...</div>
+                    </div>
+                </section>
+
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">RANKING</span>
+                        <span class="f13-head-title">CLICK YEAR TO HIGHLIGHT</span>
+                    </div>
+                    <div class="ace-rank-list" id="ace-rank-list"></div>
+                </section>
+            </div>
+
+            <!-- 6-Hourly Daily ACE -->
+            <section class="f13-panel">
+                <div class="f13-split-head">
+                    <span class="f13-head-tag">6-HOURLY</span>
+                    <span class="f13-head-title">DAILY SYNOPTIC ACE (00 / 06 / 12 / 18Z)</span>
+                </div>
+                <div class="ace-plot-box" id="ace-daily-slot" style="min-height:260px;"></div>
+            </section>
+
+            <!-- Per-TC Analysis Table -->
+            <section class="f13-panel">
+                <div class="f13-split-head">
+                    <span class="f13-head-tag">PER-TC</span>
+                    <span class="f13-head-title">
+                        <span>STORM BREAKDOWN</span>
+                        <input id="ace-tc-filter" type="search" placeholder="Filter storm / Cat..."
+                            style="padding:3px 8px;font-size:13px;font-family:RajdhaniBold,sans-serif;border:1px solid #fff;" />
+                    </span>
+                </div>
+                <div class="ace-table-wrap">
+                    <table class="ace-table">
+                        <thead>
+                            <tr>
+                                <th>Storm</th>
+                                <th>SID</th>
+                                <th>Peak Cat</th>
+                                <th>Vmax</th>
+                                <th>Min Pres</th>
+                                <th>ACE</th>
+                                <th>Season Share</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ace-tc-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

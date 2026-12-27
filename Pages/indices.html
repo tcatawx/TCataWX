@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX — Climate Indices</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script src="../js/indices.js" defer></script>
+    <script>
+        window.INDICES_API_BASE = "https://data.tcatawx.com";
+    </script>
+</head>
+
+<body>
+    <nav>
+        <div id="logo">
+            <a href="index.html" class="slant">
+                TCata<span class="bold">WX</span>
+            </a>
+            <div class="slant-2 small">TC ADVANCED TRACKING</div>
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="#">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com/tropics.html">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="f13-banner">
+            <div class="f13-banner-tag">CLIMATE INDICES</div>
+            <div id="idx-status-bar" class="f13-banner-bar">
+                <span>CONNECTING TO TCATAWX BACKEND...</span>
+            </div>
+        </div>
+
+        <section class="indices-shell">
+            <!-- LEFT: INDICES SELECTOR -->
+            <aside class="f13-panel idx-left-col">
+                <div class="f13-split-head">
+                    <div class="f13-head-tag">SELECT</div>
+                    <div class="f13-head-title">INDICES</div>
+                </div>
+                <div id="idx-nav-list" class="idx-nav-list"></div>
+            </aside>
+
+            <!-- CENTRE: BOM-STYLE STATIC PLOT + SEAS5 OUTLOOK -->
+            <section class="f13-panel idx-center-col">
+                <div class="f13-split-head">
+                    <div id="idx-active-tag" class="f13-head-tag">ENSO</div>
+                    <div class="f13-head-title">
+                        <span id="idx-active-title">RELATIVE NIÑO 3.4</span>
+                        <span id="idx-active-date" style="font-size: 14px; opacity: 0.9;">—</span>
+                    </div>
+                </div>
+                <div class="f13-sub-strip">
+                    <div id="idx-clim-note" class="f13-sub-light">CLIMATOLOGY: 1991–2020</div>
+                    <div id="idx-fc-note" class="f13-sub-item">ECMWF SEAS5 OUTLOOK</div>
+                </div>
+
+                <div class="idx-center-toolbar">
+                    <div class="idx-view-tabs">
+                        <button type="button" class="f13-tab-btn active" data-view="combined">OBS + SEAS5 PLUME</button>
+                        <button type="button" class="f13-tab-btn" data-view="ytd">1982–2026 YTD SPAGHETTI</button>
+                        <button type="button" class="f13-tab-btn" data-view="obs">OBSERVED ONLY</button>
+                    </div>
+                    <select id="idx-model-select" class="f13-select" aria-label="Forecast Model">
+                        <option value="ECMWF SEAS5">MODEL: ECMWF SEAS5</option>
+                    </select>
+                </div>
+
+                <div id="idx-plot-stage" class="idx-plot-stage">
+                    <div class="plot-loading">RENDERING BOM-STYLE STATIC PLOT...</div>
+                </div>
+
+                <div id="idx-fc-table-wrap" class="idx-fc-table-wrap"></div>
+            </section>
+
+            <!-- RIGHT: DAILY / MONTHLY / SEASONAL INDEX VALUES + TIER SCALE -->
+            <aside class="f13-panel idx-right-col">
+                <div class="f13-split-head">
+                    <div class="f13-head-tag">LIVE</div>
+                    <div class="f13-head-title">INDEX VALUES</div>
+                </div>
+                <div id="idx-values-stack" class="idx-values-stack"></div>
+                <div id="idx-scale-key" class="idx-scale-key"></div>
+            </aside>
+        </section>
+    </main>
+</body>
+
+</html>

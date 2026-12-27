@@ -1,0 +1,966 @@
+/* =========================================================
+   TCataWX INTERACTIVE MAP — FORCE THIRTEEN BROADCAST SKIN
+   Extends ../styles.css (--wx-* tokens, zero border-radius)
+   ========================================================= */
+
+@font-face {
+    font-family: "TypoStyleDemo";
+    src: url("../Fonts/TypoStyleDemo.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    --tc-icon-font: "TypoStyleDemo", "Orbitron", "Roboto", sans-serif;
+}
+
+body.interactive-page {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.imap-shell {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Left Control Drawer */
+.imap-drawer {
+    width: 340px;
+    max-width: 92vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    color: var(--wx-midnight);
+    border-right: 4px solid var(--wx-cyan);
+    box-shadow: var(--shadow-float);
+    background-color: var(--wx-frost);
+    z-index: 900;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: margin-left var(--dur-med) var(--ease-broadcast), transform var(--dur-med) var(--ease-broadcast);
+}
+
+.imap-drawer.collapsed {
+    margin-left: -340px;
+}
+
+.imap-drawer-toggle {
+    display: none;
+    position: absolute;
+    top: 52px;
+    left: 10px;
+    z-index: 950;
+}
+
+.imap-drawer.collapsed~.imap-drawer-toggle,
+.imap-drawer-toggle.force-show {
+    display: inline-flex;
+}
+
+/* Drawer Tabs (CyclonicWx layout in --wx-* colors) */
+.imap-tabs {
+    display: flex;
+    align-items: stretch;
+    background: var(--wx-midnight-deep);
+    border-bottom: 2px solid var(--wx-petrol-mid);
+    flex-shrink: 0;
+}
+
+.imap-tab {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--wx-steel);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.imap-tab:hover {
+    background: var(--wx-cobalt);
+    color: var(--wx-white);
+    transform: none;
+    box-shadow: none;
+}
+
+.imap-tab.active {
+    background: var(--wx-midnight);
+    color: var(--wx-cyan-bright);
+    border-bottom-color: var(--wx-cyan);
+}
+
+.imap-tab-close {
+    width: 36px;
+    padding: 0;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: var(--wx-frost);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.imap-tab-close:hover {
+    background: var(--wx-warm);
+    color: var(--wx-white);
+    transform: none;
+}
+
+.imap-tab-pane {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 18px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.imap-tab-pane.active {
+    display: flex;
+}
+
+.imap-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 5px 8px;
+    background: var(--wx-midnight);
+    border-left: 4px solid var(--wx-cyan);
+    border-right: 3px solid var(--wx-white);
+    color: var(--wx-white);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.imap-model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.imap-model-btn {
+    font-size: 12.5px;
+    padding: 6px 6px;
+    background: rgba(16, 37, 106, 0.48);
+    color: var(--wx-frost);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-left: 3px solid var(--wx-petrol-soft);
+}
+
+.imap-model-btn.active {
+    background: var(--wx-cyan);
+    color: var(--wx-midnight-deep);
+    border-color: var(--wx-cyan-bright);
+    border-left-color: var(--wx-white);
+    box-shadow: none;
+}
+
+.imap-global-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.imap-global-row {
+    display: grid;
+    grid-template-columns: 50px repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+}
+
+.imap-global-lbl {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 12px;
+    color: var(--wx-cyan-bright);
+    letter-spacing: 0.05em;
+}
+
+.imap-global-row .imap-model-btn {
+    font-size: 11px;
+    padding: 5px 2px;
+}
+
+.imap-field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--wx-steel);
+}
+
+.imap-field-row label {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+}
+
+.imap-inline-2 {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+}
+
+.imap-date-input {
+    width: 100%;
+    padding: 6px 8px;
+    background: var(--wx-frost);
+    color: var(--wx-midnight);
+    border: 1px solid var(--wx-cyan);
+    border-left: 4px solid var(--wx-midnight);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 14px;
+}
+
+.imap-hint {
+    font-size: 11.5px;
+    color: #9fb8d1;
+    text-transform: none;
+    letter-spacing: 0.01em;
+}
+
+/* Toggle Switches */
+.imap-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+}
+
+.imap-toggle-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--wx-cyan);
+    cursor: pointer;
+}
+
+.imap-genesis-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+}
+
+.imap-mini-btn {
+    font-size: 12px;
+    padding: 3px 8px;
+}
+
+/* GDM Lifetime Max Intensity Box */
+.imap-gdm-box {
+    background: rgba(5, 13, 43, 0.78);
+    border: 1px solid rgba(0, 180, 239, 0.38);
+    border-left: 4px solid var(--wx-cyan);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.imap-gdm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--wx-white);
+}
+
+.imap-pill {
+    background: var(--wx-petrol);
+    color: var(--wx-cyan-bright);
+    padding: 1px 7px;
+    font-size: 11.5px;
+    border-right: 3px solid var(--wx-cyan);
+}
+
+.imap-gdm-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.imap-gdm-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-top: 3px solid var(--wx-petrol-soft);
+    padding: 6px 5px;
+    text-align: center;
+}
+
+.imap-gdm-card .gdm-lbl {
+    display: block;
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--wx-steel);
+}
+
+.gdm-val-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.gdm-num {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 16px;
+    color: var(--wx-white);
+}
+
+.imap-gdm-chart {
+    width: 100%;
+    height: 120px;
+}
+
+/* Active ATCFv2 Storm Cards */
+.imap-storm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.imap-storm-item {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 4px solid var(--wx-cyan);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.imap-storm-item:hover,
+.imap-storm-item.selected {
+    background: var(--wx-cobalt);
+    border-left-color: var(--wx-cyan-bright);
+    transform: translateX(3px);
+}
+
+.imap-storm-name {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 15px;
+    color: var(--wx-white);
+    text-transform: uppercase;
+}
+
+.imap-storm-meta {
+    font-size: 12px;
+    color: #b7cde4;
+}
+
+.imap-rsmc-mini {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 11px;
+    padding: 2px 6px;
+    background: var(--wx-midnight-deep);
+    color: var(--wx-cyan-bright);
+    border-right: 3px solid var(--wx-white);
+}
+
+/* Drive Indices Mini Cards */
+.imap-drive-indices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.imap-idx-chip {
+    background: rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--wx-cyan);
+    padding: 6px 8px;
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+}
+
+.imap-idx-chip .k {
+    font-size: 11px;
+    color: var(--wx-steel);
+    text-transform: uppercase;
+}
+
+.imap-idx-chip .v {
+    font-size: 16px;
+    color: var(--wx-white);
+}
+
+/* Main Map Stage */
+.imap-stage {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.imap-map {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Top Broadcast HUD */
+.imap-hud-top {
+    position: absolute;
+    top: 10px;
+    left: 52px;
+    right: 14px;
+    z-index: 650;
+    display: flex;
+    align-items: stretch;
+    pointer-events: none;
+    box-shadow: var(--shadow-card);
+}
+
+.imap-hud-tag {
+    background: var(--wx-frost);
+    color: var(--wx-midnight);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.imap-hud-bar {
+    flex: 1;
+    background: rgba(10, 24, 82, 0.92);
+    color: var(--wx-white);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 0.04em;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-right: 4px solid var(--wx-white);
+}
+
+.imap-rsmc-badge {
+    background: var(--wx-petrol);
+    color: var(--wx-cyan-bright);
+    padding: 1px 8px;
+    border-left: 3px solid var(--wx-cyan);
+    white-space: nowrap;
+}
+
+/* Satellite Colorbar Legend */
+.imap-sat-legend {
+    position: absolute;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 650;
+    background: rgba(5, 13, 43, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-left: 4px solid var(--wx-cyan);
+    padding: 5px 10px;
+    width: min(540px, calc(100% - 24px));
+}
+
+.imap-sat-legend-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 11.5px;
+    color: var(--wx-frost);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+#satLegendCanvas {
+    width: 100%;
+    height: 14px;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Bottom Time Scrubber & Category Scale Bar */
+.imap-hud-bottom {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    z-index: 650;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.imap-scrubber,
+.imap-tc-legend {
+    pointer-events: auto;
+    background: rgba(5, 13, 43, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-left: 4px solid var(--wx-cyan);
+    border-right: 4px solid var(--wx-white);
+    padding: 6px 10px;
+    color: var(--wx-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.imap-scrubber input[type="range"] {
+    flex: 1;
+    accent-color: var(--wx-cyan);
+}
+
+.imap-fhr-badge {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 15px;
+    color: var(--wx-cyan-bright);
+    min-width: 44px;
+}
+
+.imap-valid-lbl {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 13px;
+    color: var(--wx-steel);
+    white-space: nowrap;
+}
+
+.imap-tc-legend {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 4px 10px;
+}
+
+.tc-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    color: var(--wx-frost);
+}
+
+/* Custom Leaflet TC SVG Icon Wrapper & 170kt+ Lightning Animation */
+.tc-svg-marker {
+    background: transparent;
+    border: none;
+}
+
+.tc-storm-label {
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px #000, 0 0 8px #000;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@keyframes c5BoltFlash {
+
+    0%,
+    84%,
+    100% {
+        opacity: 0.95;
+        filter: drop-shadow(0 0 4px #ffffff);
+    }
+
+    88% {
+        opacity: 0.35;
+    }
+
+    92% {
+        opacity: 1;
+        filter: drop-shadow(0 0 9px #a78bfa);
+    }
+}
+
+.tc-c5-lightning {
+    animation: c5BoltFlash 2.4s infinite;
+}
+
+/* Leaflet Popup in Broadcast Style */
+.leaflet-popup-content-wrapper {
+    background: var(--wx-midnight-deep) !important;
+    color: var(--wx-frost) !important;
+    border: 1px solid var(--wx-cyan);
+    border-left: 4px solid var(--wx-cyan);
+    border-radius: 0 !important;
+    font-family: Rajdhani, sans-serif;
+}
+
+.leaflet-popup-tip {
+    background: var(--wx-midnight-deep) !important;
+}
+
+@media (max-width: 820px) {
+    .imap-drawer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 980;
+    }
+
+    .imap-drawer-toggle {
+        display: inline-flex;
+    }
+
+    .imap-hud-top {
+        left: 10px;
+        right: 10px;
+        top: 6px;
+        flex-direction: column;
+    }
+
+    .imap-tc-legend {
+        display: none;
+    }
+}
+
+@keyframes wxTcSpinCCW {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes wxTcSpinCW {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.wx-tc-spin {
+    transform-origin: 20px 20px;
+}
+
+.wx-tc-spin-ccw {
+    animation: wxTcSpinCCW 5.2s linear infinite;
+}
+
+.wx-tc-spin-cw {
+    animation: wxTcSpinCW 5.2s linear infinite;
+}
+
+.wx-tc-svg {
+    display: block;
+    overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wx-tc-spin-ccw,
+    .wx-tc-spin-cw {
+        animation: none !important;
+    }
+}
+
+.wx-imap-shell {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr) 295px;
+    gap: 10px;
+    padding: 10px;
+    width: 100%;
+    height: calc(100dvh - 122px);
+    min-height: 600px;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.wx-imap-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--wx-midnight) var(--wx-ice);
+}
+
+.wx-imap-col::-webkit-scrollbar {
+    width: 7px;
+}
+
+.wx-imap-col::-webkit-scrollbar-track {
+    background: var(--wx-ice);
+}
+
+.wx-imap-col::-webkit-scrollbar-thumb {
+    background: var(--wx-midnight);
+    border-right: 2px solid var(--wx-cyan);
+}
+
+.wx-imap-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--wx-midnight);
+    border-right: 4px solid var(--wx-petrol);
+    background: var(--wx-white);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+#tc-interactive-map {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    z-index: 1;
+    background: #081229;
+}
+
+.wx-imap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 6px;
+    padding: 6px 8px;
+    background: var(--wx-frost);
+    border-bottom: 2px solid var(--wx-midnight);
+    flex-shrink: 0;
+}
+
+.wx-imap-toolbar select,
+.wx-imap-toolbar .wx-btn {
+    font-size: 12.5px;
+    padding: 5px 8px;
+}
+
+.wx-imap-toolbar select {
+    padding-right: 28px;
+}
+
+.wx-model-group-lbl {
+    padding: 5px 10px;
+    background: var(--wx-midnight-deep);
+    color: var(--wx-cyan-bright);
+    font-family: RajdhaniBold, Rajdhani, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.wx-sat-bar {
+    display: flex;
+    height: 12px;
+    width: 100%;
+    border: 1px solid var(--wx-midnight);
+    margin-top: 4px;
+}
+
+.wx-sat-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-family: RajdhaniBold, sans-serif;
+    color: var(--wx-midnight);
+}
+
+.wx-gdm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--wx-midnight);
+    background: var(--wx-white);
+    font-family: RajdhaniBold, sans-serif;
+    font-size: 13.5px;
+    text-transform: uppercase;
+}
+
+.wx-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 900;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.wx-tc-divicon {
+    background: transparent !important;
+    border: none !important;
+}
+
+.wx-tc-diamond-wrap {
+    background: transparent !important;
+    border: none !important;
+}
+
+.wx-tc-diamond {
+    transform: rotate(45deg);
+    border: 1.2px solid rgba(5, 13, 43, 0.85);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+}
+
+.wx-coord-hud {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    z-index: 600;
+    background: rgba(5, 13, 43, 0.90);
+    color: var(--wx-frost);
+    border-left: 3px solid var(--wx-cyan);
+    padding: 4px 10px;
+    font-family: RajdhaniBold, monospace;
+    font-size: 12.5px;
+    pointer-events: none;
+}
+
+.wx-track-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 5px 8px;
+    border-top: 1px solid var(--border-soft);
+    background: var(--wx-frost);
+    font-family: RajdhaniBold, sans-serif;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--wx-midnight);
+    flex-shrink: 0;
+}
+
+.wx-tk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.wx-tk-line {
+    display: inline-block;
+    width: 18px;
+    height: 0;
+}
+
+.wx-sst-drawer {
+    margin: 0 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--wx-midnight);
+    background: var(--wx-white);
+    box-shadow: var(--shadow-card);
+}
+
+.wx-sst-drawer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+    padding: 10px;
+    background: var(--wx-frost);
+}
+
+.wx-sst-mini-card {
+    background: var(--wx-white);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--wx-midnight);
+    padding: 8px;
+}
+
+.wx-sst-mini-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 6px;
+}
+
+.wx-icon-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 6px 8px;
+}
+
+.wx-icon-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-family: RajdhaniBold, sans-serif;
+    text-transform: uppercase;
+}
+
+.wx-imap-col .f13-panel {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1180px) {
+    .wx-imap-shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+        height: auto;
+        overflow: visible;
+    }
+
+    .wx-imap-col {
+        height: auto;
+        max-height: 75vh;
+    }
+
+    .wx-imap-center {
+        height: 70vh;
+    }
+
+    .wx-imap-right {
+        grid-column: 1 / -1;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 820px) {
+    .wx-imap-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .wx-imap-col {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .wx-imap-center {
+        height: 60vh;
+    }
+}

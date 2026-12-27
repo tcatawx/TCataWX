@@ -1,0 +1,25 @@
+{
+  "name": "html-css",
+  "version": "1.0.0",
+  "description": "A template for HTML and CSS",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve",
+    "compile:sass": "sass src/styles.scss dist/styles.css",
+    "watch:sass": "sass --watch src/styles.scss:dist/styles.css"
+  },
+  "keywords": [
+    "html",
+    "css"
+  ],
+  "author": "Ives van Hoorne",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "11.2.0"
+  },
+  "dependencies": {
+    "sass": "1.109.0",
+    "leaflet": "1.9.4",
+    "@emmetio/abbreviation": "2.3.3"
+  }
+}

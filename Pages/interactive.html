@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>TCataWX — Interactive Tropical &amp; Global Map</title>
+
+    <!-- Core Broadcast Styles + Interactive Map Add-on -->
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../css/interactive.css" />
+
+    <!-- Fallback Icon Fonts (Typo Style Demo loaded via @font-face in interactive.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Roboto:wght@700;900&display=swap"
+        rel="stylesheet" />
+
+    <!-- Leaflet & Plotly -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+    <script>
+        window.SST_API_BASE = "https://data.tcatawx.com/";
+        window.ATCF_API_BASE = "https://api.knackwx.com/atcf/v2";
+    </script>
+    <script src="../js/interactive.js" defer></script>
+</head>
+
+<body class="interactive-page">
+    <nav>
+        <div id="logo">
+            <a href="index.html" class="slant">
+                TCata<span class="bold">WX</span>
+            </a>
+            <div class="slant-2 small">INTERACTIVE</div>
+        </div>
+        <ul class="navigation-bar">
+            <li class="navitem"><a href="storminfo.html">Current Storms</a></li>
+            <li class="navitem"><a href="sat.html">Satellite Imagery</a></li>
+            <li class="navitem"><a href="models.html">Forecast Models</a></li>
+            <li class="navitem"><a href="sst.html">SST</a></li>
+            <li class="navitem dropdown"><a href="#">Other sites</a>
+                <ul class="dropdown-menu">
+                    <li><a href="http://triple-a-tropics.com" target="_blank" rel="noopener">Triple A Tropics</a></li>
+                    <li><a href="http://cyclonicwx.com" target="_blank" rel="noopener">CyclonicWx</a></li>
+                    <li><a href="http://hindcastlab.com" target="_blank" rel="noopener">Hindcast Lab</a></li>
+                </ul>
+            </li>
+            <li class="navitem dropdown"><a href="#">More</a>
+                <ul class="dropdown-menu">
+                    <li><a href="forums.html">Forums</a></li>
+                    <li><a href="indices.html">Indices</a></li>
+                    <li><a href="ace.html">ACE</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <main id="tc-interactive-root">
+        <div class="f13-banner">
+            <div class="f13-banner-tag">INTERACTIVE</div>
+            <div class="f13-banner-bar" id="wx-status-bar">
+                <span id="wx-status-text">Initializing Leaflet • KnackWx ATCFv2 • WNV3/FNV3...</span>
+                <span id="wx-rsmc-badge">RSMC AUTO-ROUTE ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="wx-imap-shell">
+            <!-- LEFT SCROLLABLE RAIL: TC & GLOBAL MODELS + ARCHIVE -->
+            <aside class="wx-imap-col wx-imap-left">
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">MODELS</span>
+                        <span class="f13-head-title">TC &amp; GLOBAL</span>
+                    </div>
+                    <div class="wx-model-group-lbl">Tropical Cyclone Models</div>
+                    <div class="idx-nav-list" id="wx-tc-model-list">
+                        <button type="button" class="idx-nav-btn active" data-model="wnv3">
+                            <span class="idx-tag">WNV3</span>
+                            <span class="idx-name">WeatherNext 3 (GDM-WNV3)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="fnv3">
+                            <span class="idx-tag">FNV3</span>
+                            <span class="idx-name">WeatherNext 2 Cyclones (GDM-FNV3)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="hafs_a">
+                            <span class="idx-tag">HFSA</span>
+                            <span class="idx-name">HAFS-A</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="hafs_b">
+                            <span class="idx-tag">HFSB</span>
+                            <span class="idx-name">HAFS-B</span>
+                        </button>
+                    </div>
+                    <div class="wx-model-group-lbl">Global (Det / Ens / AI)</div>
+                    <div class="idx-nav-list" id="wx-global-model-list">
+                        <button type="button" class="idx-nav-btn" data-model="ecmwf_hres">
+                            <span class="idx-tag">HRES</span>
+                            <span class="idx-name">ECMWF HRES (Det)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="ecmwf_ens">
+                            <span class="idx-tag">ENS</span>
+                            <span class="idx-name">ECMWF ENS (Ens)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="ecmwf_aifs">
+                            <span class="idx-tag">AIFS</span>
+                            <span class="idx-name">ECMWF AIFS (AI)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="gfs_det">
+                            <span class="idx-tag">GFS</span>
+                            <span class="idx-name">GFS (Det)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="gefs_ens">
+                            <span class="idx-tag">GEFS</span>
+                            <span class="idx-name">GEFS (Ens)</span>
+                        </button>
+                        <button type="button" class="idx-nav-btn" data-model="gfs_ai">
+                            <span class="idx-tag">AIGFS</span>
+                            <span class="idx-name">GFS-AI / GraphCast</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">ARCHIVE</span>
+                        <span class="f13-head-title">INIT TIME</span>
+                    </div>
+                    <div class="wx-panel-body">
+                        <label class="ctrl-group">
+                            <span>Init Date (<span id="wx-archive-range">2024-01-01+</span>)</span>
+                            <input type="date" id="wx-archive-date" min="2024-01-01"
+                                style="padding:6px;font-family:RajdhaniBold,sans-serif;border:1px solid var(--wx-midnight);" />
+                        </label>
+                        <label class="ctrl-group">
+                            <span>Cycle (UTC)</span>
+                            <select id="wx-archive-cycle">
+                                <option value="00Z">00Z</option>
+                                <option value="06Z" selected>06Z</option>
+                                <option value="12Z">12Z</option>
+                                <option value="18Z">18Z</option>
+                            </select>
+                        </label>
+                        <button type="button" class="wx-btn active" id="wx-load-model-btn">Load Run</button>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- CENTER STAGE: LEAFLET + OSM INTERACTIVE MAP -->
+            <section class="wx-imap-center">
+                <div class="wx-imap-toolbar">
+                    <select id="wx-storm-select" title="Active ATCFv2 Storms">
+                        <option value="">STORMS (0)</option>
+                    </select>
+                    <button type="button" class="wx-btn active" id="wx-toggle-rsmc">RSMC</button>
+                    <button type="button" class="wx-btn active" id="wx-toggle-jtwc">JTWC Cone</button>
+                    <button type="button" class="wx-btn active" id="wx-toggle-members">Ens Members</button>
+                    <button type="button" class="wx-btn active" id="wx-toggle-mean">Ens Mean</button>
+                    <button type="button" class="wx-btn active" id="wx-toggle-bdeck">Best / IBTrACS</button>
+                    <button type="button" class="wx-btn" id="wx-genesis-btn">Genesis Box</button>
+                    <button type="button" class="wx-btn" id="wx-clear-genesis-btn" style="display:none;">Clear</button>
+                    <select id="wx-sat-select" title="Satellite Enhancement">
+                        <option value="none">SAT: Off</option>
+                        <option value="rammb_zehr">IR: RAMMB / Zehr</option>
+                        <option value="dvorak_bd">IR: Dvorak (BD)</option>
+                        <option value="ospo_wv">WV: OSPO SSD</option>
+                    </select>
+                    <select id="wx-sst-overlay-select" title="Drive Cache Ocean Overlay">
+                        <option value="none">OCEAN: Off</option>
+                        <option value="oisst_anom">OISST Anomaly</option>
+                        <option value="oisst_detrend">OISST Detrended</option>
+                        <option value="crw_anom">CRW 5km Anom</option>
+                        <option value="sohcs_tchp">SOHCS TCHP</option>
+                        <option value="armor3d_d26">ARMOR3D D26.5</option>
+                    </select>
+                    <select id="wx-seas5-var" title="ECMWF SEAS5 Map Overlay">
+                        <option value="none">SEAS5 Map: Off</option>
+                        <option value="sst_anom">SEAS5: SST Anomaly</option>
+                        <option value="msl_anom">SEAS5: MSLP Anomaly</option>
+                        <option value="t2m_anom">SEAS5: 2m Temp Anomaly</option>
+                        <option value="precip_anom">SEAS5: Precip Anomaly</option>
+                        <option value="u10_anom">SEAS5: 10m U-Wind Anom</option>
+                    </select>
+                    <select id="wx-seas5-lead" title="SEAS5 Lead Month">
+                        <option value="1" selected>M+1</option>
+                        <option value="2">M+2</option>
+                        <option value="3">M+3</option>
+                        <option value="4">M+4</option>
+                        <option value="5">M+5</option>
+                        <option value="6">M+6</option>
+                    </select>
+                </div>
+                <div id="tc-interactive-map"></div>
+                <div class="wx-coord-hud" id="wx-coord-hud">LAT --.-° | LON ---.-° | RSMC: --</div>
+                <div class="wx-track-key">
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:2.5px dashed #1ec8ff;"></span>TD</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line" style="border-top:2.5px dashed #94a3b8;"></span>DB
+                        / REM / EX</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #00e639;"></span>TS</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #ffee00;"></span>C1</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #ffbe00;"></span>C2</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #ff7b00;"></span>C3</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #ff2222;"></span>C4</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #ff006a;"></span>C5</span>
+                    <span class="wx-tk-item"><span class="wx-tk-line"
+                            style="border-top:3px solid #c084fc;"></span>155–170+</span>
+                    <span class="wx-tk-item"><span class="wx-tc-diamond"
+                            style="width:8px;height:8px;background:#ff7b00;display:inline-block;"></span>Track
+                        Fix</span>
+                </div>
+            </section>
+
+            <!-- RIGHT SCROLLABLE RAIL: GDM PEAK STATS + SATELLITE + ICONS -->
+            <aside class="wx-imap-col wx-imap-right">
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">GDM PEAK</span>
+                        <span class="f13-head-title" id="wx-gdm-title">WNV3 LIFETIME MAX</span>
+                    </div>
+                    <div class="wx-panel-body" id="wx-gdm-panel">
+                        <div class="forecast-note" id="wx-gdm-scope">Scope: All WeatherNext 3 tracks</div>
+                        <div class="wx-gdm-row"><span>Mean Peak</span><span id="wx-gdm-mean">--</span></div>
+                        <div class="wx-gdm-row"><span>Median Peak</span><span id="wx-gdm-median">--</span></div>
+                        <div class="wx-gdm-row"><span>Mode Peak</span><span id="wx-gdm-mode">--</span></div>
+                        <div class="wx-gdm-row"><span>Members / Prob</span><span id="wx-gdm-prob">--</span></div>
+                    </div>
+                </section>
+
+                <section class="f13-panel" id="wx-sat-legend-panel" style="display:none;">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">SAT</span>
+                        <span class="f13-head-title" id="wx-sat-legend-title">IR SCALE</span>
+                    </div>
+                    <div class="wx-panel-body">
+                        <div id="wx-sat-scale-bar" class="wx-sat-bar"></div>
+                        <div id="wx-sat-scale-labels" class="wx-sat-labels"></div>
+                        <label class="ctrl-group">
+                            <span>Layer Opacity</span>
+                            <input type="range" id="wx-sat-opacity" min="0.15" max="1" step="0.05" value="0.72" />
+                        </label>
+                    </div>
+                </section>
+
+                <section class="f13-panel">
+                    <div class="f13-split-head">
+                        <span class="f13-head-tag">SCALE</span>
+                        <span class="f13-head-title">TC INTENSITY ICONS</span>
+                    </div>
+                    <div class="wx-icon-legend-grid" id="wx-icon-legend-grid"></div>
+                </section>
+            </aside>
+        </div>
+
+        <!-- PACKAGED TCataWX DRIVE CACHE PANEL -->
+        <section class="wx-sst-drawer" id="wx-drive-sst-drawer">
+            <div class="f13-split-head">
+                <span class="f13-head-tag">DRIVE CACHE</span>
+                <span class="f13-head-title">TCataWX SST, SUBSURFACE &amp; INDICES PACKAGE</span>
+            </div>
+            <div class="wx-imap-toolbar">
+                <select id="wx-pkg-region">
+                    <option value="Global">Global</option>
+                    <option value="ENSO regions">ENSO Regions</option>
+                    <option value="Tropical Atlantic" selected>Tropical Atlantic</option>
+                    <option value="East Pacific">East Pacific</option>
+                    <option value="West Pacific">West Pacific</option>
+                    <option value="Indian Ocean">Indian Ocean</option>
+                    <option value="Australian Region">Australian Region</option>
+                    <option value="Southcentral Pacific">Southcentral Pacific</option>
+                </select>
+                <select id="wx-pkg-clim">
+                    <option value="1991-2020" selected>Climatology: 1991–2020</option>
+                    <option value="1996-2025">Climatology: 1996–2025</option>
+                </select>
+                <select id="wx-pkg-index">
+                    <option value="rel_nino34">Index: Relative Niño 3.4</option>
+                    <option value="soi">Index: SOI (Tahiti–Darwin)</option>
+                    <option value="mei">Index: MEI.v2</option>
+                    <option value="amo">Index: AMO (ERSSTv6)</option>
+                    <option value="pdo">Index: PDO (ERSSTv6)</option>
+                </select>
+                <button type="button" class="wx-btn active" id="wx-pkg-refresh-btn">Load Drive Cache Plots</button>
+            </div>
+            <div class="wx-sst-drawer-grid">
+                <div class="wx-sst-mini-card">
+                    <strong>OISST v2.1 Exp-Detrended Anomaly</strong>
+                    <img id="wx-pkg-img-oisst" alt="OISST Drive Plot" loading="lazy" />
+                </div>
+                <div class="wx-sst-mini-card">
+                    <strong>NOAA CRW 5km / SOHCS TCHP</strong>
+                    <img id="wx-pkg-img-tchp" alt="TCHP Drive Plot" loading="lazy" />
+                </div>
+                <div class="wx-sst-mini-card">
+                    <strong>Climate Index + SEAS5 Plume</strong>
+                    <img id="wx-pkg-img-index" alt="Climate Index Drive Plot" loading="lazy" />
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
